@@ -63,6 +63,13 @@ configurations.all {
 }
 
 dependencies {
+    constraints {
+        // org.gbif:gbif-common:0.37 was declared here but nothing uses it, and it shades jackson-databind 2.8.7
+        // (~20 CRITICAL CVEs). It also pulled in commons-beanutils 1.9.2; keep beanutils from falling back to 1.8.x.
+        implementation("commons-beanutils:commons-beanutils:1.11.0") {
+            because "CVE-2014-0114, CVE-2019-10086, CVE-2025-48734"
+        }
+    }
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     implementation "org.springframework.boot:spring-boot-starter-logging"
     implementation "org.springframework.boot:spring-boot-autoconfigure"
@@ -133,8 +140,6 @@ dependencies {
         exclude module: "cache2k-api"
     }
     implementation 'au.org.ala.plugins:openapi:1.3.0'
-
-    implementation 'org.gbif:gbif-common:0.37'
 }
 
 bootRun {
